@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <aside class="left-side">
+            <h2>Task Manager</h2>
+
+            <p id="dashboard">
+                <i class="ri-dashboard-line"></i>
+                Dashboard
+            </p>
+
+            <p id="camp">
+                <i class="ri-code-box-line"></i>
+                Attribute vs Property
+            </p>
+
+            <p id="dom">
+                <i class="ri-braces-line"></i>
+                Event
+            </p>
+
+            <p id="tree">
+                <i class="ri-git-branch-line"></i>
+                Render Tree
+            </p>
+            <button id="themeToggle" class="theme-btn">
+                🌙
+            </button>
+        </aside>
+
+        <div id="part1" class="page right-side" data-display="block">
+            <nav>
+                <h1>Task DashBoard</h1>
+                <div class="nav-right">
+                    <input type="text" id="searchTask" placeholder="Search tasks...">
+                    <i class="ri-search-line search-icon"></i>
+                </div>
+            </nav>
+
+            <div class="inner">
+                <div class="inner-left">
+                    <div class="task-box">
+                        <div class="task-card total">
+                            <p>Total Task</p>
+                            <h1 id="total">0</h1>
+                        </div>
+                        <div class="task-card complete">
+                            <p>Completed Taks</p>
+                            <h1 id="completed">0</h1>
+                        </div>
+                        <div class="task-card pending">
+                            <p>Pending</p>
+                            <h1 id="pending">0</h1>
+                        </div>
+                    </div>
+
+                    <div class="task">
+
+                    </div>
+                </div>
+
+                <div class="inner-right">
+                    <form action="">
+                        <h1>Add New Task</h1>
+                        <div class="para">
+                            <label for="title">Title</label>
+                            <input type="text" id="title">
+                        </div>
+                        <div class="para">
+                            <label for="description">Description</label>
+                            <textarea rows="2" name="des" id="description"></textarea>
+                        </div>
+                        <div class="para">
+                            <label for="option"></label>
+                            <select name="priority" id="option">
+                                <option value="" disabled selected>Select Priority</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="para">
+                            <label for="date">Deadline</label>
+                            <input type="date">
+                        </div>
+                        <button>Add New Task</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="part2" class="page" data-display="flex">
+            <div id="top">
+                <h1>Generate Task Card</h1>
+                <div class="tasks" data-id="1" data-status="pending" data-category="work">
+                    <h4>Learn JavaScript DOM</h4>
+                    <div class="val">
+                        <p class="id">ID: <span id="idValue">1</span></p>
+                        <p class="status">Status: <span id="statusValue">pending</span></p>
+                        <p class="cat">Category: <span id="categoryValue">work</span></p>
+                    </div>
+                </div>
+
+                <div id="btn-part2">
+                    <button id="getBtn">getAttribute()</button>
+                    <button id="setBtn">setAttribute()</button>
+                    <button id="removeBtn">removeAttribute()</button>
+                    <button id="hasBtn">hasAttribute()</button>
+                    <button id="datasetBtn">dataset</button>
+                </div>
+            </div>
+
+            <div class="center">
+                <div class="output">
+                    <div class="console">
+                        <h1>Output Console</h1>
+                        <div class="clear">
+                            <i class="ri-delete-bin-line"></i>
+                            <p>Clear</p>
+                        </div>
+                    </div>
+                    <div id="outputs"></div>
+                </div>
+
+                <div class="diff">
+                    <h3>HTML Atrribute</h3>
+                    <p>An HTML attribute is the value written directly inside the HTML tag. It represents the element's
+                        default or initial value when the page first loads.</p>
+                    <h5>input.getAttribute("value")</h5>
+                </div>
+                <h1>VS</h1>
+                <div class="diff">
+                    <h3>Dom Property</h3>
+                    <p>A DOM property is the current value stored in the browser's memory. It can change when the user
+                        types something or when JavaScript updates it.</p>
+                    <h5>input.value</h5>
+                </div>
+            </div>
+
+            <div class="bottom-main">
+                <h1>Properties vs Attributes</h1>
+                <div class="bottom">
+                    <div class="bottom-left">
+                        <div class="bottom-input">
+                            <h4>Input Field</h4>
+                            <input type="text" id="demoInput" value="Original Value">
+                        </div>
+                        <button id="compareBtn"><i class="ri-arrow-right-up-box-line"></i>Compare</button>
+                    </div>
+
+                    <div class="compare-box">
+                        <h4>Property(input.value)</h4>
+                        <div class="value" id="propertyResult">Original Value</div>
+                    </div>
+                    <div class="compare-box">
+                        <h4>Attribute(getAttribute("value"))</h4>
+                        <div class="value" id="attributeResult">Original Value</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="part3" data-display="block " class="page">
+            <h3>Event Propagation in JavaScript</h3>
+            <div style="margin-top: 15px;" id="grandparent" class="grandparent">
+                Grandparent
+
+                <div id="parent" class="parent">
+                    Parent
+
+                    <div id="childs" class="child">
+                        Child Button
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="bubble">Event Bubbling</button>
+                <button id="capture">Event Capturing</button>
+                <button id="clear">Clear</button>
+            </div>
+
+            <div class="output-1">
+                <h3>Output</h3>
+                <div id="log"></div>
+            </div>
+
+            <div id="deligation">
+                <div class="bubbling event">
+                    <h5>Bubble</h5>
+                    <p>if a user clicks on the Child element inside Parent, which is inside Grandparent, the event will be handled in the following order:</p>
+                    <p class="flow">Child → Parent → Grandparent</p>
+                    <p>Bubbling is the default event propagation behavior in JavaScript</p>
+                </div>
+                <div class="capturing event">
+                    <h4>Capture</h4>
+                    <p>if a user clicks on the Child element, the event will be handled in the following order</p>
+                    <p class="flow">Grandparent → Parent → Child</p>
+                    <p>Capturing occurs only when the event listener is registered with the capture option enabled (true)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="part4" data-display="flex" class="page">
+            <div class="top-part-4">
+                <div class="left-top-4">
+                    <h3 class="sub-head"><i class="ri-computer-line"></i> HOW BROWSERS WORK</h3>
+                    <h1>Browser Rendering Pipeline</h1>
+                    <p>The journey form code to pixels on screen</p>
+                    <p>When you open a webpage, the browser goes through a series fo steps to turn your HTML, CSS and
+                        JavaScript into the beautiful page you see.</p>
+                </div>
+                <h1>+</h1>
+                <div class="right-top-4">
+                    <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQky1e8lYCv3qIEsNPiZ5zVXjOr7EXnAMX0QExQZVd5N1YAki2F"
+                        alt="">
+                </div>
+            </div>
+
+            <div class="center-part-4">
+                <h3 class="sub-head"><i class="ri-vuejs-line"></i> The Key Components</h3>
+                <div class="componets">
+                    <div class="cards">
+                        <h3><i class="ri-html5-line icons"></i>HTML</h3>
+                        <p>Defines the sturcture of the webpage</p>
+                    </div>
+                    <div class="cards">
+                        <h3><i class="ri-css3-line icons"></i>CSS</h3>
+                        <p>Defines the presentation and visual styles</p>
+                    </div>
+                    <div class="cards">
+                        <h3><i class="ri-javascript-line icons"></i>JavaScript</h3>
+                        <p>-Adds interactivity and can modify HTML & CSS</p>
+                    </div>
+                    <div class="cards">
+                        <h3><i class="ri-share-line icons"></i></i>DOM</h3>
+                        <p>Tree-lik Struture of the CSS rules</p>
+                    </div>
+                    <div class="cards">
+                        <h3><i class="ri-brush-line icons"></i></i>CSSOM</h3>
+                        <p>Tree-like sturcture of the Css rules</p>
+                    </div>
+                    <div class="cards">
+                        <h3><i class="ri-tree-line icons"></i></i>Render Tree</h3>
+                        <p>Tree of visble element with elements with their final styles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="render-part-4">
+                <div>
+                    <h3 class="sub-head"><i class="ri-settings-line"></i>The Rendering Pipeline</h3>
+                    <p>The browser follows these steps to render a webpage: </p>
+                </div>
+
+                <section class="pipeline">
+
+                    <div class="html arr">
+                        <div class="card">
+                            <h4><i class="ri-html5-line icons"></i> HTML</h4>
+                            <p>HTML is loaded by the browser</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="parsing arr">
+                        <div class="card">
+                            <h4><i class="ri-code-line icons"></i> Parsing</h4>
+                            <p>The browser parses the HTML</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="token arr">
+                        <div class="card">
+                            <h4><i class="ri-file-list-line icons"></i> Tokenization</h4>
+                            <p>HTML is broken into tokens</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="dom arr">
+                        <div class="card">
+                            <h4><i class="ri-share-line icons"></i> DOM Tree</h4>
+                            <p>Tokens are converted into a DOM tree</p>
+                        </div>
+
+                        <div class="long-arrow">
+                            <i class="ri-corner-right-up-line"></i>
+                        </div>
+
+                        <div class="mobile-arrow">↓</div>
+                    </div>
+
+                    <div class="css arr">
+                        <div class="card">
+                            <h4><i class="ri-css3-line icons"></i> CSS</h4>
+                            <p>CSS is loaded by the browser</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="cssom arr">
+                        <div class="card">
+                            <h4><i class="ri-brush-line icons"></i> CSSOM Tree</h4>
+                            <p>CSS is parsed into a CSSOM tree</p>
+                        </div>
+
+
+                        <i class="ri-arrow-right-long-line"></i>
+
+
+                        <div class="mobile-arrow">↓</div>
+                    </div>
+
+                    <div class="merge arr">
+                        <div class="card">
+                            <h4><i class="ri-git-merge-line icons"></i> DOM + CSSOM</h4>
+                            <p>The browser creates a Render Tree</p>
+                        </div>
+
+                        <i class="ri-arrow-right-long-line"></i>
+
+                        <div class="mobile-arrow">↓</div>
+                    </div>
+
+                    <div class="render arr">
+                        <div class="card">
+                            <h4><i class="ri-tree-line icons"></i> Render Tree</h4>
+                            <p>Contains visible elements and styles</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="layout arr">
+                        <div class="card">
+                            <h4><i class="ri-layout-line icons"></i> Layout</h4>
+                            <p>Calculates size and position</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="paint arr">
+                        <div class="card">
+                            <h4><i class="ri-brush-line icons"></i> Painting</h4>
+                            <p>Pixels are painted on screen</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                    </div>
+
+                    <div class="display arr">
+                        <div class="card">
+                            <h4><i class="ri-computer-line icons"></i> Webpage Displayed</h4>
+                            <p>The final page is shown to the user</p>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+
+        </div>
+
+        <script src="script.js"></script>
+    </main>
+
+</body>
+
+</html>
